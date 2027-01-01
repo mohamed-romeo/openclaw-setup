@@ -1,0 +1,299 @@
+{
+  "openclaw/openclaw": {
+    "sha": "5356f3d191243e0d53a25496827153b6896bb016",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:11:19Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/openclaw/openclaw",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "mattpocock/skills": {
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+    "tag": "",
+    "pushed_at": "2026-12-11T13:49:46Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/mattpocock/skills",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "obra/superpowers": {
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "tag": "",
+    "pushed_at": "2026-11-03T22:17:07Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/obra/superpowers",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "affaan-m/ecc": {
+    "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "tag": "",
+    "pushed_at": "2026-11-20T01:13:45Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/affaan-m/ecc",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "deepseek-ai/deepseek-harness": {
+    "sha": "741a7ae1a55f760398cf93ae3fd9dbd97cb07e90",
+    "tag": "",
+    "pushed_at": "2026-12-11T12:59:15Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/deepseek-ai/deepseek-harness",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "nousresearch/hermes-agent": {
+    "sha": "28e99c8ceaaa99323665ba0d97ed2cb019e8561a",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:14:11Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/nousresearch/hermes-agent",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "react/react": {
+    "sha": "d1a08db8453db70462bb43f156b2b34203d45ca3",
+    "tag": "",
+    "pushed_at": "2026-12-11T12:40:04Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/react/react",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "anomalyco/opencode": {
+    "sha": "727d613f7c15ef769b86784cfae5baac6c74a75d",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:14:35Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/anomalyco/opencode",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "firecrawl/firecrawl": {
+    "sha": "97f726cb4723b3c6c4733a5e4d0763b5d24d7208",
+    "tag": "",
+    "pushed_at": "2026-12-11T19:04:27Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/firecrawl/firecrawl",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "yt-dlp/yt-dlp": {
+    "sha": "d6100cdc32f954fcfc4585de3a8208b79b6526ae",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:07:05Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/yt-dlp/yt-dlp",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "dietrichgebert/ponytail": {
+    "sha": "14f133a35df6c6e629faaec19135c0aa79d05665",
+    "tag": "",
+    "pushed_at": "2026-12-11T01:04:04Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/dietrichgebert/ponytail",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "anthropics/skills": {
+    "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "tag": "",
+    "pushed_at": "2026-12-04T17:28:56Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/anthropics/skills",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "microsoft/markitdown": {
+    "sha": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+    "tag": "",
+    "pushed_at": "2026-12-03T04:56:48Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/microsoft/markitdown",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "microsoft/vscode": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/microsoft/vscode"
+  },
+  "significant-gravitas/autogpt": {
+    "sha": "985cf6eeb973637f7b77c41e94830c247014b891",
+    "tag": "",
+    "pushed_at": "2026-12-11T00:05:30Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/significant-gravitas/autogpt",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "f/prompts.chat": {
+    "sha": "38fd8a9bf209f16a90cfe988a0e1905a2d0cf110",
+    "tag": "",
+    "pushed_at": "2026-12-11T15:22:07Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/f/prompts.chat",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "msitarzewski/agency-agents": {
+    "sha": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+    "tag": "",
+    "pushed_at": "2026-12-03T17:06:37Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/msitarzewski/agency-agents",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "stablyai/orca": {
+    "sha": "fab0ae6fc17207495b4ecdd4159566296252371f",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:20:44Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/stablyai/orca",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "voltagent/awesome-design-md": {
+    "sha": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+    "tag": "",
+    "pushed_at": "2026-12-11T11:18:58Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/voltagent/awesome-design-md",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "milind-soni/openmausbot": {
+    "sha": "b82ab945dda26b2b73cdea0104bdf3dd4dc7699e",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:12:35Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/milind-soni/openmausbot",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "deepseek-ai/dsh-superagent-prototype": {
+    "sha": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4",
+    "tag": "",
+    "pushed_at": "2026-10-31T12:06:31Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "lexmount/moli": {
+    "sha": "f333a584adf7023a1baa29ec8bf4ad403f45fd56",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:08:02Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/lexmount/moli",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "browser-use/jev-ultrafast": {
+    "sha": "86e0096bf086cc327dccfc365e6cf06af38ac7e6",
+    "tag": "",
+    "pushed_at": "2026-11-30T07:15:29Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/browser-use/jev-ultrafast",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "nightly-labs/openbot": {
+    "sha": "676e05bab286af90160a00861541aa3b06455429",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:04:42Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/nightly-labs/openbot",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "copilotkit/openbot": {
+    "sha": "89ca5ec214ce43e4cb4edb341260e1be7b12c2f2",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:21:55Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/copilotkit/openbot",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "wrong-nebula/sculta": {
+    "sha": "ff493b24bcbd05ff4a032f9c72161e8cd474abc7",
+    "tag": "",
+    "pushed_at": "2026-12-11T22:01:45Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/wrong-nebula/sculta",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "tencentcloud/octop": {
+    "sha": "b734aace0670541a970d3aade6be43621ebaba19",
+    "tag": "",
+    "pushed_at": "2026-12-11T08:09:41Z",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/tencentcloud/octop",
+    "pushed_at_source": "latest commit committer date via api.github.com",
+    "baseline_at": "2026-12-12"
+  },
+  "omnigent-ai/omnigent": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/omnigent-ai/omnigent"
+  },
+  "mdiri-ai/soduwork": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/mdiri-ai/soduwork"
+  },
+  "n8n-io/nod": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/n8n-io/nod"
+  },
+  "copilotkit/opendots": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/copilotkit/opendots"
+  },
+  "microsoft/freehand": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/microsoft/freehand"
+  },
+  "copilotkit/openfuse": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/copilotkit/openfuse"
+  },
+  "simplexai-labs/linger": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/simplexai-labs/linger"
+  },
+  "wangzan101/mika": {
+    "sha": "",
+    "tag": "",
+    "pushed_at": "",
+    "seeded_at": "2026-12-11",
+    "seed_source": "https://github.com/wangzan101/mika"
+  }
+}

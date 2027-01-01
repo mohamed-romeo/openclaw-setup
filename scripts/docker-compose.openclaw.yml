@@ -1,0 +1,124 @@
+# OpenClaw Gateway as a container on the Codespaces Docker daemon (DooD pattern).
+#
+# Why this shape: OpenClaw verifies its own container identity against the Docker
+# daemon before it trusts that daemon's mount table, and refuses to create a
+# sandbox it cannot verify. A Gateway running as a bare process inside the
+# Codespace cannot be verified by the inner daemon, which is the
+# "Cannot resolve sandbox bind sources from this Gateway container" failure.
+# Running the Gateway as a container on that same daemon makes the sandbox
+# containers its siblings.
+# Source: https://docs.openclaw.ai/gateway/sandboxing/docker-backend
+#         (section "Docker-out-of-Docker (DooD) constraints", accessed 2026-12-12)
+#
+# Usage:
+#   export GEMINI_API_KEY=...            # or NVIDIA_API_KEY
+#   export OPENCLAW_GATEWAY_PASSWORD=... # or OPENCLAW_GATEWAY_TOKEN
+#   docker compose -f scripts/docker-compose.openclaw.yml up -d openclaw-gateway
+# Prefer: bash scripts/docker-gateway-setup.sh   (checks prerequisites, builds the
+# sandbox image, waits for health, prints the verification block)
+#
+# No secret is stored in this file. Every value below is interpolated from the
+# invoking environment (Codespaces secrets arrive as environment variables).
+# Do NOT run `docker compose config`: it resolves interpolation and prints secrets.
+
+# Deterministic project name so container names and volumes do not depend on the
+# directory the file is invoked from.
+# Source: https://docs.openclaw.ai/install/docker/compose-operations
+name: openclaw
+
+services:
+  openclaw-gateway:
+    # Pinned release tag, not "latest". The tag exists on Docker Hub (checked
+    # 2026-12-12 via https://hub.docker.com/v2/repositories/openclaw/openclaw/tags)
+    # and matches the release audited in docs/UPSTREAM_AUDIT.md (v2026.12.8).
+    # The docs say to use GHCR or the Docker Hub mirror and to avoid unofficial
+    # mirrors; version tags look like 2026.9.3.
+    # Source: https://docs.openclaw.ai/install/docker
+    image: ghcr.io/openclaw/openclaw:2026.12.8
+    container_name: openclaw-gateway
+    restart: unless-stopped
+
+    # The image runs as `node` (uid 1000); host bind mounts must be owned by the
+    # same uid or you get EACCES on /home/node/.openclaw.
+    # Source: https://docs.openclaw.ai/install/docker/compose-operations
+    #         ("Permissions and EACCES")
+    user: "1000:990"
+
+    # Published on loopback only. Codespaces port forwarding gives an
+    # authenticated HTTPS URL for 18789 without exposing the Gateway to the
+    # internet. Note that inside a container the Gateway's own bind resolves to
+    # 0.0.0.0; this publish rule is what keeps it private on the host side.
+    # Source: https://docs.openclaw.ai/install/docker ("Open the Control UI", port 18789)
+    ports:
+      - "127.0.0.1:18789:18789"
+
+    # All values come from the invoking environment. Empty defaults keep the
+    # stack startable when a provider key is absent; the setup script treats a
+    # missing auth secret as a hard failure and a missing provider key as a warning.
+    # Source: https://docs.openclaw.ai/install/docker/environment-variables
+    environment:
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:-}
+      - OPENCLAW_GATEWAY_PASSWORD=${OPENCLAW_GATEWAY_PASSWORD:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      - OPENCLAW_TZ=${OPENCLAW_TZ:-Africa/Cairo}
+      # Standard Docker CLI variable so the in-container docker client talks to
+      # the daemon behind the socket below.
+      # Source: https://docs.openclaw.ai/gateway/sandboxing/docker-backend
+      - DOCKER_HOST=unix:///var/run/docker.sock
+
+    # Managed sources must be bind mounts (named volumes, tmpfs and files baked
+    # into the image are unsupported as sibling-sandbox sources). The state
+    # directory holds openclaw.json and credentials; the workspace is the agent
+    # workspace the sandbox mounts at /agent.
+    # Source: https://docs.openclaw.ai/gateway/sandboxing/docker-backend
+    #         (DooD constraints + workspaceAccess)
+    volumes:
+      - ${INSTINCT_ROOT:-/workspaces/instinct}/.openclaw:/home/node/.openclaw
+      - ${INSTINCT_ROOT:-/workspaces/instinct}/agent-workspace:/home/node/.openclaw/workspace
+      # The daemon that will run the sandbox containers. Gateway only, never a
+      # sandbox: "never mount the host Docker socket into agent sandbox containers".
+      # Source: https://docs.openclaw.ai/gateway/sandboxing/docker-backend
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker:/usr/bin/docker:ro
+      - /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro
+
+    # No privilege escalation inside the Gateway container. The vendor compose
+    # does not document cap_drop for this service, so none is added here: this
+    # file was written without a Docker daemon available to test it against.
+    security_opt:
+      - no-new-privileges:true
+
+    # The Gateway reserves /health and /healthz for checks on its main port and
+    # answers them with JSON.
+    # Source: https://docs.openclaw.ai/llms-full.txt (reserved check paths)
+    # node is preferred because the image is a Node distribution; curl is the
+    # fallback if node is not on PATH.
+    healthcheck:
+      test: ["CMD-SHELL", "node -e 'fetch(\"http://127.0.0.1:18789/healthz\").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' || curl -fsS http://127.0.0.1:18789/healthz >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # Sidecar for one-off CLI commands. It shares the Gateway's network and PID
+  # namespaces on purpose: ownership checks need to see the Gateway's processes
+  # and config changes must reach the running Gateway. Keep both settings.
+  # Source: https://docs.openclaw.ai/install/docker/compose-operations
+  #
+  # It deliberately does NOT get the Docker socket: image builds and anything
+  # that needs the daemon run through `docker compose exec openclaw-gateway`.
+  openclaw-cli:
+    image: ghcr.io/openclaw/openclaw:2026.12.8
+    container_name: openclaw-cli
+    user: "1000:1000"
+    network_mode: "service:openclaw-gateway"
+    pid: "service:openclaw-gateway"
+    entrypoint: ["openclaw"]
+    environment:
+      - OPENCLAW_TZ=${OPENCLAW_TZ:-Africa/Cairo}
+    volumes:
+      - ${INSTINCT_ROOT:-/workspaces/instinct}/.openclaw:/home/node/.openclaw
+      - ${INSTINCT_ROOT:-/workspaces/instinct}/agent-workspace:/home/node/.openclaw/workspace
+    security_opt:
+      - no-new-privileges:true

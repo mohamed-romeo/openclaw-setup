@@ -1,0 +1,9 @@
+{
+  "name": "login-page-design",
+  "min_tokens": 4,
+  "min_font_sizes": 3,
+  "min_spacings": 3,
+  "min_accent_hues": 1,
+  "max_tells": 2,
+  "required": ["design_tokens", "type_scale", "spacing_scale", "font_stack", "focus_state", "reduced_motion", "responsive", "html_lang", "palette"]
+}

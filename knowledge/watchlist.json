@@ -1,0 +1,301 @@
+{
+  "//": "Romeo Hub seed for the learning loop. Edit freely: add, remove, or reorder. Each entry needs a repo and a source. Cap is enforced by max_repos.",
+  "seeded_from": {
+    "url": "https://romeohub.pages.dev/",
+    "seeded_at": "2026-12-11",
+    "catalog_size": 156,
+    "selected": 35
+  },
+  "max_repos": 35,
+  "repos": [
+    {
+      "repo": "openclaw/openclaw",
+      "category": "agents",
+      "stars_at_seed": 395844,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/openclaw/openclaw",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "category": "vibe",
+      "stars_at_seed": 342409,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/mattpocock/skills",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "obra/superpowers",
+      "category": "vibe",
+      "stars_at_seed": 334680,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/obra/superpowers",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "affaan-m/ecc",
+      "category": "vibe",
+      "stars_at_seed": 318867,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/affaan-m/ecc",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "deepseek-ai/deepseek-harness",
+      "category": "agents",
+      "stars_at_seed": 292162,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/deepseek-ai/deepseek-harness",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "nousresearch/hermes-agent",
+      "category": "agents",
+      "stars_at_seed": 269130,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/nousresearch/hermes-agent",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "react/react",
+      "category": "web",
+      "stars_at_seed": 252515,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/react/react",
+      "why": "web tooling"
+    },
+    {
+      "repo": "anomalyco/opencode",
+      "category": "agents",
+      "stars_at_seed": 231737,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/anomalyco/opencode",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "category": "data",
+      "stars_at_seed": 218150,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/firecrawl/firecrawl",
+      "why": "data tooling"
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "category": "devtools",
+      "stars_at_seed": 213812,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/yt-dlp/yt-dlp",
+      "why": "devtools tooling"
+    },
+    {
+      "repo": "dietrichgebert/ponytail",
+      "category": "vibe",
+      "stars_at_seed": 206886,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/dietrichgebert/ponytail",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "anthropics/skills",
+      "category": "vibe",
+      "stars_at_seed": 205693,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/anthropics/skills",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "category": "devtools",
+      "stars_at_seed": 200331,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/microsoft/markitdown",
+      "why": "devtools tooling"
+    },
+    {
+      "repo": "microsoft/vscode",
+      "category": "devtools",
+      "stars_at_seed": 195785,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/microsoft/vscode",
+      "why": "devtools tooling"
+    },
+    {
+      "repo": "significant-gravitas/autogpt",
+      "category": "agents",
+      "stars_at_seed": 188354,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/significant-gravitas/autogpt",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "f/prompts.chat",
+      "category": "vibe",
+      "stars_at_seed": 179471,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/f/prompts.chat",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "msitarzewski/agency-agents",
+      "category": "agents",
+      "stars_at_seed": 173590,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/msitarzewski/agency-agents",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "stablyai/orca",
+      "category": "vibe",
+      "stars_at_seed": 164942,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/stablyai/orca",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "voltagent/awesome-design-md",
+      "category": "vibe",
+      "stars_at_seed": 137102,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/voltagent/awesome-design-md",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "milind-soni/openmausbot",
+      "category": "agents",
+      "stars_at_seed": 31326,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/milind-soni/openmausbot",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "deepseek-ai/dsh-superagent-prototype",
+      "category": "agents",
+      "stars_at_seed": 25299,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "lexmount/moli",
+      "category": "agents",
+      "stars_at_seed": 24988,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/lexmount/moli",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "browser-use/jev-ultrafast",
+      "category": "agents",
+      "stars_at_seed": 24902,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/browser-use/jev-ultrafast",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "nightly-labs/openbot",
+      "category": "agents",
+      "stars_at_seed": 15208,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/nightly-labs/openbot",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "copilotkit/openbot",
+      "category": "agents",
+      "stars_at_seed": 14887,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/copilotkit/openbot",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "wrong-nebula/sculta",
+      "category": "agents",
+      "stars_at_seed": 13291,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/wrong-nebula/sculta",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "tencentcloud/octop",
+      "category": "agents",
+      "stars_at_seed": 13088,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/tencentcloud/octop",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "omnigent-ai/omnigent",
+      "category": "agents",
+      "stars_at_seed": 11718,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/omnigent-ai/omnigent",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "mdiri-ai/soduwork",
+      "category": "agents",
+      "stars_at_seed": 10305,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/mdiri-ai/soduwork",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "n8n-io/nod",
+      "category": "agents",
+      "stars_at_seed": 7148,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/n8n-io/nod",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "copilotkit/opendots",
+      "category": "agents",
+      "stars_at_seed": 6892,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/copilotkit/opendots",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "microsoft/freehand",
+      "category": "agents",
+      "stars_at_seed": 6888,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/microsoft/freehand",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "copilotkit/openfuse",
+      "category": "agents",
+      "stars_at_seed": 6669,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/copilotkit/openfuse",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "simplexai-labs/linger",
+      "category": "agents",
+      "stars_at_seed": 6392,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/simplexai-labs/linger",
+      "why": "agent/skills ecosystem"
+    },
+    {
+      "repo": "wangzan101/mika",
+      "category": "agents",
+      "stars_at_seed": 11,
+      "discovered_via": "https://romeohub.pages.dev/",
+      "source": "https://github.com/wangzan101/mika",
+      "why": "agent/skills ecosystem"
+    }
+  ],
+  "urls": [
+    "https://docs.openclaw.ai/skills",
+    "https://docs.openclaw.ai/concepts/memory-architecture",
+    "https://agentskills.io/"
+  ],
+  "skills_topics": [
+    "openclaw-skill",
+    "agent-skills"
+  ]
+}

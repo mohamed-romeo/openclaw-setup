@@ -1,0 +1,30 @@
+# Builder capability re-verification
+run_at: 2026-12-11T23:22:52+02:00  (UTC 2026-12-11T21:22:52+00:00)
+os: Ubuntu 22.04.5 LTS  kernel: Linux 7.3.4
+user: sandbox uid=1000  cwd=/home/sandbox
+cpu=1  mem_mb=1993  disk_avail=497G
+NoNewPrivs=1  Seccomp=0
+node=v22.23.5  npm=10.9.9  python=Python 3.10.12  git=git version 2.34.1  sqlite=3.37.2
+node24_or_26_present=0  nvm=none  fnm=none  volta=none
+docker         MISSING
+podman         MISSING
+nerdctl        MISSING
+buildah        MISSING
+runc           MISSING
+crun           MISSING
+nsjail         MISSING
+firejail       MISSING
+bwrap          /usr/bin/bwrap
+unshare        /usr/bin/unshare
+systemd-run    /usr/bin/systemd-run
+google-chrome  /usr/bin/google-chrome
+chromium       MISSING
+cgroup: cgroup2fs; writable=no
+sudo_n: sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+net_https=200
+--- bwrap containment smoke ---
+home=ls: cannot access '/home': No such file or directory
+shadow=head: cannot open '/etc/shadow' for reading: No such file or directory
+net=curl: (6) Could not resolve host: registry.npmjs.org 000
+--- python in wrap ---
+py 3.10.12

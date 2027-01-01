@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "kind": "plugin",
+  "updated": "2026-12-12",
+  "note": "Registry of plugin source kept in plugins/. A plugin is only live after `openclaw plugins install ./plugins/<name> --link --no-enable`, then an explicit enable with --accept-capabilities.",
+  "entries": []
+}

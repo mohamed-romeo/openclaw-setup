@@ -1,0 +1,8 @@
+{
+  "current_target": null,
+  "attempts": {},
+  "cycles": [],
+  "stopped": false,
+  "max_attempts_per_target": 3,
+  "max_open_prs": 2
+}

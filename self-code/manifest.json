@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "self-code",
+  "updated": "2026-12-12",
+  "note": "Code the agent wrote for itself: scripts and tools that are not skills and not plugins. Every entry names the reason, the verification that passed, and the rollback.",
+  "entries": [
+    {
+      "id": "training-summary",
+      "path": "self-code/training-summary.py",
+      "kind": "script",
+      "added": "2026-12-12",
+      "reason": "docs/BRAIN_ARCHITECTURE.md §6 measures learning by pass rate per task family; counting it by hand was the only way before this.",
+      "verified_by": "python3 self-code/training-summary.py --selftest && python3 self-code/training-summary.py",
+      "verified_result": "pass — 7/7 selftest assertions ok; real run printed the per-family table (T-002 100% n=2, T-003 100% n=2, harness self-tests excluded)",
+      "rollback": "rm self-code/training-summary.py and delete the 'training-summary' entry from self-code/manifest.json (one commit)",
+      "status": "active"
+    }
+  ]
+}

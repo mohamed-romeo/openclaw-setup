@@ -1,0 +1,8 @@
+Usage: openclaw agent [options] [command]
+Run an agent turn via the Gateway (use --local for embedded)
+  --agent <id>               Agent id (overrides routing bindings)
+                             last|telegram|whatsapp|discord|irc|googlechat|slack|signal|imessage|feishu|nostr|buzz|msteams|mattermost|nextcloud-talk|matrix|raft|a2a|line|zalo|clickclack|x|zalouser|sms|synology-chat|tlon|qa-channel|reef|twitch
+  --deliver                  Send the agent's reply back to the selected channel
+  --local                    Run the embedded agent locally using configured
+  -m, --message <text>       Message body for the agent
+  --message-file <path>      Read UTF-8 from a file, or - for stdin (max 4 MiB)

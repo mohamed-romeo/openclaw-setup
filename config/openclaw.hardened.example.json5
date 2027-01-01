@@ -1,0 +1,46 @@
+// personal-agent — hardened baseline (DRAFT, not applied)
+// Only keys whose names are documented upstream are set here. Anything marked
+// TODO must be confirmed against the installed version's schema before use:
+//   openclaw config schema   (or the equivalent in the pinned release)
+// This file contains no secrets. Credentials are secret references, set through
+// the runtime's protected store, never in this file or in the repository.
+
+{
+  agents: {
+    defaults: {
+      sandbox: {
+        // every session sandboxed; "off" is the upstream default and is NOT acceptable here
+        mode: "all",
+        scope: "agent",
+        // docker or podman; the default profile has no network, read-only root,
+        // all capabilities dropped and a non-root user.
+        backend: "docker",
+        // TODO(install): workspace bind = the approved workspace root only.
+        // Never mount $HOME, the Docker socket, ~/.ssh, browser profiles or credential stores.
+      },
+    },
+  },
+
+  tools: {
+    exec: {
+      // "sandbox" makes execution fail closed when no sandbox runtime is available
+      // instead of silently running on the gateway host.
+      host: "sandbox",
+    },
+  },
+
+  update: {
+    // upstream default is true and sends version/platform + derives approximate
+    // location; our default is no telemetry and no automatic updates.
+    checkOnStart: false,
+  },
+
+  // TODO(install): gateway bind + auth. Upstream binds loopback by default and
+  // refuses a non-loopback bind without a working auth path; confirm the exact
+  // key names for the pinned version before writing them here.
+
+  // TODO(install): provider/model entry with a secret reference (never a literal key).
+
+  // TODO(install): telegram adapter — disabled until the owner creates the bot
+  // and pairing is proven. Groups disabled; DM pairing required.
+}

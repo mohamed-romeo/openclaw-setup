@@ -1,0 +1,18 @@
+{
+  "skill": "frontend-design",
+  "allows_scripts": false,
+  "max_skill_md_bytes": 60000,
+  "required": [
+    {"label": "visual direction from the brief", "any_of": ["brief", "subject matter", "visual identity"], "min_hits": 2},
+    {"label": "typography guidance", "any_of": ["typography", "typeface", "type scale", "line length"], "min_hits": 2},
+    {"label": "colour guidance", "any_of": ["palette", "colour", "color"], "min_hits": 1},
+    {"label": "layout guidance", "any_of": ["layout", "alignment", "wireframe"], "min_hits": 2},
+    {"label": "named anti-patterns to avoid", "any_of": ["avoid", "default", "templated", "tell"], "min_hits": 2},
+    {"label": "self-critique pass", "any_of": ["critique", "review that plan", "quality floor"], "min_hits": 1},
+    {"label": "accessibility floor", "any_of": ["keyboard focus", "reduced motion", "accessible"], "min_hits": 1}
+  ],
+  "advisory": [
+    {"label": "mentions React or Next", "any_of": ["react", "next.js", "nextjs"]},
+    {"label": "mentions Arabic or RTL", "any_of": ["arabic", "rtl", "right-to-left"]}
+  ]
+}

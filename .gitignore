@@ -1,0 +1,12 @@
+# personal-agent — keep state and secrets out of git
+.env
+.env.*
+!.env.example
+.openclaw/
+node_modules/
+reports/evidence/security-audit-*.txt
+*.log
+.DS_Store
+
+# self-improvement round scratch (never committed)
+.self-improve/

@@ -1,0 +1,17 @@
+{
+  "skill": "backend-patterns",
+  "allows_scripts": false,
+  "max_skill_md_bytes": 60000,
+  "required": [
+    {"label": "API surface design", "any_of": ["rest", "graphql", "endpoint"], "min_hits": 2},
+    {"label": "data access layering", "any_of": ["repository", "service layer", "data access"], "min_hits": 1},
+    {"label": "query performance", "any_of": ["n+1", "index", "connection pool"], "min_hits": 1},
+    {"label": "validation and error handling", "any_of": ["validation", "error handling", "zod"], "min_hits": 2},
+    {"label": "caching", "any_of": ["cache", "redis", "cache-control"], "min_hits": 1},
+    {"label": "middleware / auth boundary", "any_of": ["middleware", "auth", "rate limit"], "min_hits": 1}
+  ],
+  "advisory": [
+    {"label": "mentions Next.js API routes", "any_of": ["next.js api", "route handler", "next api"]},
+    {"label": "mentions Arabic or RTL", "any_of": ["arabic", "rtl"]}
+  ]
+}

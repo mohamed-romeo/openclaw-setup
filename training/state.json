@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-12",
+  "budgets": {
+    "max_attempts_per_item": 3,
+    "max_trials_per_day": 5,
+    "max_minutes_per_trial": 10,
+    "max_self_code_entries_per_week": 3
+  },
+  "counters": {
+    "day": "2026-12-12",
+    "trials_today": 5,
+    "self_code_this_week": 1
+  },
+  "results": [
+    {
+      "task": "T-999-self-test",
+      "candidate": "candidate-good",
+      "result": "pass",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "candidate-good: produced the expected result ",
+      "at": "2026-12-12T01:24:14",
+      "self_test": true
+    },
+    {
+      "task": "T-999-self-test",
+      "candidate": "candidate-bad",
+      "result": "fail",
+      "exit_code": 7,
+      "duration_s": 0.0,
+      "note": "candidate-bad: the expected output is missing ",
+      "at": "2026-12-12T01:24:14",
+      "self_test": true
+    },
+    {
+      "task": "T-999-self-test",
+      "candidate": "candidate-good",
+      "result": "pass",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "candidate-good: produced the expected result ",
+      "at": "2026-12-12T01:24:21",
+      "self_test": true
+    },
+    {
+      "task": "T-999-self-test",
+      "candidate": "candidate-bad",
+      "result": "fail",
+      "exit_code": 7,
+      "duration_s": 0.0,
+      "note": "candidate-bad: the expected output is missing ",
+      "at": "2026-12-12T01:24:21",
+      "self_test": true
+    },
+    {
+      "task": "T-002-frontend-design",
+      "candidate": "frontend-design",
+      "result": "pass",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "  note: rubric ok: accessibility floor (keyboard focus)   note: advisory mentions React or Next: no   note: advisory mentions Arabic or RTL: no ",
+      "at": "2026-12-12T01:26:27",
+      "self_test": false
+    },
+    {
+      "task": "T-003-backend-patterns",
+      "candidate": "backend-patterns",
+      "result": "pass",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "  note: rubric ok: middleware / auth boundary (middleware)   note: advisory mentions Next.js API routes: yes   note: advisory mentions Arabic or RTL: no ",
+      "at": "2026-12-12T01:26:28",
+      "self_test": false
+    },
+    {
+      "task": "T-002-frontend-design",
+      "candidate": "frontend-design",
+      "result": "pass",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "  note: rubric ok: accessibility floor (keyboard focus)   note: advisory mentions React or Next: no   note: advisory mentions Arabic or RTL: no ",
+      "at": "2026-12-12T01:26:34",
+      "self_test": false
+    },
+    {
+      "task": "T-003-backend-patterns",
+      "candidate": "backend-patterns",
+      "result": "pass",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "  note: rubric ok: middleware / auth boundary (middleware)   note: advisory mentions Next.js API routes: yes   note: advisory mentions Arabic or RTL: no ",
+      "at": "2026-12-12T01:26:34",
+      "self_test": false
+    },
+    {
+      "task": "T-004-login-page-behavioural",
+      "candidate": "2026-12-12-login-page",
+      "result": "pass",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "  ok   palette: 6 saturated colour(s) in the palette   tells: 1 (tolerated: 2)     - warm cream background candidate: ['#f7f8f6'] ",
+      "at": "2026-12-12T05:49:14",
+      "self_test": false
+    }
+  ],
+  "rounds": {
+    "day": "2026-12-12",
+    "rounds_today": 0,
+    "max_rounds_per_day": 1
+  },
+  "rounds_log": []
+}

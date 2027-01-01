@@ -1,0 +1,114 @@
+# self-improve-gate — the gate every self-authored change must pass.
+#
+# The agent never commits to main. It opens a pull request; this workflow judges it.
+# The guard script is taken from the BASE branch, not from the PR, so a PR cannot
+# rewrite the rule that judges it (the workflow file itself is still a protected path,
+# which is why a human review is required for .github/** changes).
+#
+# Free-tier note: branch protection and rulesets are available for PUBLIC repositories
+# on GitHub Free; private repositories need GitHub Pro. Without them this workflow is
+# advisory only — see docs/SELF_IMPROVEMENT.md §7.
+
+name: self-improve-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: self-improve-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Protected paths (guard runs from the base branch)
+        id: guard
+        run: |
+          set -uo pipefail
+          base="${{ github.base_ref }}"
+          git fetch --no-tags origin "$base" --depth=1
+          git show "origin/${base}:scripts/check-protected-paths.sh" > /tmp/guard.sh
+          chmod +x /tmp/guard.sh
+          bash /tmp/guard.sh "origin/${base}"
+          rc=$?
+          if [ "$rc" -eq 10 ]; then
+            echo "protected=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit "$rc"
+
+      - name: Diff budget
+        run: |
+          set -euo pipefail
+          base="origin/${{ github.base_ref }}"
+          files=$(git diff --name-only "$base"...HEAD | wc -l | tr -d ' ')
+          lines=$(git diff --numstat "$base"...HEAD | awk '{a+=$1; d+=$2} END {print a+d+0}')
+          echo "files=$files lines=$lines"
+          # Budgets from docs/SELF_IMPROVEMENT.md §6
+          if [ "$files" -gt 12 ] || [ "$lines" -gt 400 ]; then
+            echo "::error::diff budget exceeded (files=$files/12, lines=$lines/400). Split the change."
+            exit 1
+          fi
+
+      - name: Attempt budget
+        run: |
+          set -euo pipefail
+          if [ -f self-improve/state.json ]; then
+            target=$(jq -r '.current_target // ""' self-improve/state.json)
+            attempts=$(jq -r --arg t "$target" '.attempts[$t] // 0' self-improve/state.json)
+            echo "target=$target attempts=$attempts"
+            if [ -n "$target" ] && [ "$attempts" -gt 3 ]; then
+              echo "::error::attempt budget exhausted for '$target' (3). Stop and report instead of retrying."
+              exit 1
+            fi
+          fi
+
+      - name: Secret scan (base copy of the scanner)
+        run: |
+          set -euo pipefail
+          base="origin/${{ github.base_ref }}"
+          git show "${base}:scripts/secret-scan.sh" > /tmp/secret-scan.sh
+          chmod +x /tmp/secret-scan.sh
+          mkdir -p /tmp/scan && git diff --name-only "$base"...HEAD > /tmp/scan/files.txt
+          fail=0
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            [ -f "$f" ] || continue
+            bash /tmp/secret-scan.sh --files "$f" 2>/dev/null || fail=1
+          done < /tmp/scan/files.txt
+          if [ "$fail" -ne 0 ]; then echo "::error::secret scan failed"; exit 1; fi
+
+      - name: Tests
+        run: |
+          set -euo pipefail
+          if [ -x tests/run-all.sh ] || [ -f tests/run-all.sh ]; then
+            bash tests/run-all.sh
+          else
+            echo "::warning::no tests/run-all.sh yet — the gate cannot prove behaviour. See docs/SELF_IMPROVEMENT.md §5."
+          fi
+
+      - name: Verdict
+        if: always()
+        env:
+          PROTECTED: ${{ steps.guard.outputs.protected }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          pr="${{ github.event.pull_request.number }}"
+          repo="${{ github.repository }}"
+          if [ "${PROTECTED:-false}" = "true" ]; then
+            gh pr edit "$pr" --repo "$repo" --add-label "needs-owner-approval" || true
+            gh pr comment "$pr" --repo "$repo" --body "This PR touches a protected path (permissions, isolation, approvals, security config, workflows, or the learning rules). It must not be merged without the owner's explicit approval." || true
+          fi

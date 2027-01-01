@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Fixture: a page with a stated visual direction. The audit must PASS this page. -->
+<html lang="ar" dir="rtl">
+<head>
+<style>
+  :root {
+    --ink: #12161A;
+    --paper: #F5F7FA;
+    --brand: #1F5C4A;
+    --muted: #5A6672;
+    --rule: #D6DDE4;
+    --step-1: 8px;
+    --step-2: 16px;
+    --step-3: 24px;
+    --step-4: 40px;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans Arabic", "Noto Naskh Arabic", sans-serif; font-size: 16px; line-height: 1.6; }
+  h1 { font-size: 40px; margin-block: var(--step-4) var(--step-2); }
+  .field { font-size: 14px; padding: var(--step-2); border: 1px solid var(--rule); border-radius: 2px; }
+  .note { font-size: 13px; color: var(--muted); }
+  .submit { font-size: 22px; padding: var(--step-3); border-radius: 10px; background: var(--brand); color: var(--paper); }
+  .submit:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (min-width: 720px) { .field { padding: var(--step-3); } }
+  @media (prefers-reduced-motion: reduce) { .submit { transition: none; } }
+</style>
+</head>
+<body>
+  <h1>دخول</h1>
+  <form>
+    <label class="note" for="e">البريد</label>
+    <input class="field" id="e" type="email">
+    <button class="submit" type="submit">متابعة</button>
+  </form>
+</body>
+</html>

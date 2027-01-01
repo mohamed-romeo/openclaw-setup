@@ -1,0 +1,90 @@
+# learning-loop — collects upstream changes into research/inbox/, commits them.
+#
+# SAFE SINCE 2026-12-12. The owner asked for the loop to run and set the limit himself:
+# commits go to a branch matching agent/learning-loop-<date>, never to main, and never a
+# merge (grant G-1 in docs/APPROVAL_GRANTS.md). This workflow therefore pushes a branch and
+# opens a pull request; it does not push the default branch. See docs/SELF_LEARNING_LOOP.md.
+#
+# Free-tier facts this design depends on (docs.github.com, accessed 2026-12-11):
+#   - standard GitHub-hosted runners in PUBLIC repos are free
+#   - private repos draw from the plan's included compute ($12/month on GitHub Free,
+#     which is ~2,000 minutes at the $0.006/min Linux rate)
+#   - the shortest schedule interval is 5 minutes; cron runs on the default branch
+#   - in a PUBLIC repo, scheduled workflows are disabled after 60 days without activity
+#   - GITHUB_TOKEN is limited to 1,000 requests/hour per repository
+#
+# No API keys are used here. The only credential is the automatic GITHUB_TOKEN.
+# If an LLM step is ever added, it must read a repository secret (see docs/LEARNING_LOOP.md §8).
+
+name: learning-loop
+
+on:
+  schedule:
+    - cron: '15 3 * * *'      # daily, 03:15 UTC (05:15 Africa/Cairo)
+  workflow_dispatch:           # manual run from the Actions tab
+
+permissions:
+  contents: write              # needed to push the agent/learning-loop-<date> branch
+  pull-requests: write         # needed to open the pull request
+
+concurrency:
+  group: learning-loop
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Pin this action to a commit SHA in a real deployment; a floating tag is a
+      # supply-chain risk for a workflow that can write to the repo.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Collect upstream changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/research-round.sh
+
+      - name: Secret scan on the staged changes
+        run: bash scripts/secret-scan.sh --staged
+
+      # The owner's rule, enforced here rather than assumed: the snapshot goes to a branch
+      # matching agent/learning-loop-<date> and a pull request, never to the default branch.
+      # Grant: docs/APPROVAL_GRANTS.md G-1. Spec: docs/SELF_LEARNING_LOOP.md.
+      - name: Commit the snapshot to an agent branch
+        run: |
+          set -euo pipefail
+          git config user.name  "learning-loop[bot]"
+          git config user.email "learning-loop@users.noreply.github.com"
+          git add research
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          BRANCH="agent/learning-loop-$(date -u +%F)"
+          case "$BRANCH" in
+            agent/learning-loop-*) : ;;
+            *) echo "refusing: unexpected branch name $BRANCH"; exit 1 ;;
+          esac
+          git checkout -b "$BRANCH"
+          git commit -m "chore(learning-loop): research snapshot $(date -u +%F)"
+          git push -u origin "$BRANCH"
+
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BRANCH="agent/learning-loop-$(date -u +%F)"
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "nothing pushed; no pull request to open"
+            exit 0
+          fi
+          gh pr list --head "$BRANCH" --json number --jq 'length' | grep -qx '0' || {
+            echo "a pull request for $BRANCH already exists"; exit 0; }
+          gh pr create --base main --head "$BRANCH" \
+            --title "chore(learning-loop): research snapshot $(date -u +%F)" \
+            --body "Automated research snapshot. Collected by .github/workflows/learning-loop.yml; no model ran here. Merge is a human decision (grant G-1 forbids merging)."

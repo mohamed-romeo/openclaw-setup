@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "skill",
+  "updated": "2026-12-12",
+  "note": "Registry of every skill this repo owns or tracks. A folder may exist in skills/ without being active; status is the source of truth. Nothing is installed or enabled until an entry says status=active.",
+  "entries": [
+    {
+      "name": "frontend-design",
+      "path": "skills/frontend-design",
+      "status": "active",
+      "source": {
+        "type": "github",
+        "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
+        "license": "Apache-2.0 (LICENSE.txt)",
+        "version": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "audit": "none",
+        "accessed": "2026-12-12"
+      },
+      "capabilities": {
+        "scripts": false,
+        "network": false,
+        "writes": false
+      },
+      "trial": {
+        "task_id": "T-002-frontend-design",
+        "result": "pass",
+        "at": "2026-12-12"
+      },
+      "why": "Distinctive, non-templated UI direction: palette/type/layout discipline, named AI-default anti-patterns, self-critique pass. Candidate for frontend work."
+    },
+    {
+      "name": "backend-patterns",
+      "path": "skills/backend-patterns",
+      "status": "active",
+      "source": {
+        "type": "github",
+        "url": "https://github.com/affaan-m/ecc/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/backend-patterns",
+        "license": "MIT",
+        "version": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "audit": "none",
+        "accessed": "2026-12-12"
+      },
+      "capabilities": {
+        "scripts": false,
+        "network": false,
+        "writes": false
+      },
+      "trial": {
+        "task_id": "T-003-backend-patterns",
+        "result": "pass",
+        "at": "2026-12-12"
+      },
+      "why": "Backend patterns for Node/Express/Next API routes: REST/GraphQL surface, repository/service layers, N+1 and pooling, validation, caching, middleware/auth. Candidate for backend work."
+    }
+  ]
+}
