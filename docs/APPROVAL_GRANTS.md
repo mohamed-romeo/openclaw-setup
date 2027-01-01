@@ -19,14 +19,18 @@ A grant given in a chat is invisible to the next session, easy to over-read, and
 
 - **What it permits:** create a branch matching `agent/self-improve-<date>` or `agent/learning-loop-<date>`, commit
   to it, push that branch, and open a pull request against `main`.
+
 - **What it forbids:** any push to `main` or a protected branch; merging or approving a pull request; force-push;
   deleting or renaming branches; tags and releases; changing repository settings, secrets, collaborators or
   workflow permissions; deleting files; rewriting history.
+
 - **Why it exists:** the owner asked for a self-improvement loop that commits its own verified work and opens a
   PR for him, explicitly ruling out pushing to `main` or merging. This row is that instruction written down with
   its limits, so the loop can act without re-asking and cannot widen itself.
+
 - **Revocation:** one message from the owner. Write the revocation here with its date; it takes effect before the
   next push.
+
 - **Enforced by:** `scripts/self-improve-round.sh` refuses to `start` without a granted row, refuses any branch
   that is not `agent/self-improve-*`, refuses to commit from `main`, and never runs a force-push or a merge.
   `scripts/check-protected-paths.sh` still guards `docs/`, `.github/` and the security-relevant files.
@@ -76,5 +80,6 @@ Recorded by:       <who wrote this entry, and the source message>
 
 - The only grant is G-1, and it has not been exercised: no branch has been pushed and no PR opened from this
   environment (there is no remote and no credentials here; the loop runs where the repository is checked out).
+
 - No commit has been made by this work.
 - The learning loop's automatic commit is the only place in the design that would commit without asking, and it is disabled until the owner decides (see `docs/OPEN_QUESTIONS.md` OQ-08).

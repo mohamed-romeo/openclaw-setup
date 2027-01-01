@@ -54,9 +54,9 @@ Two rules that avoid most pain:
 1. Never write a secret into a file that git tracks. Keys live in Codespaces secrets (environment variables) or the runtime's protected store.
 2. `scripts/secret-scan.sh` runs before every commit and inside the PR gate. It catches common key shapes and forbidden filenames; it is a seatbelt, not a guarantee.
 3. If a secret lands in a commit anyway:
-   - **rotate it first** (provider console, BotFather, wherever it came from) — assume it is public the moment it is pushed;
-   - then remove it from the working tree and commit;
-   - rewriting history is optional cleanup, never the fix.
+  - **rotate it first** (provider console, BotFather, wherever it came from) — assume it is public the moment it is pushed;
+  - then remove it from the working tree and commit;
+  - rewriting history is optional cleanup, never the fix.
 4. Memory is written by a model, so it can quote something it should not. The scan runs on memory files too; anything that looks like a credential is stripped before commit.
 
 ## 5. If the repo is public

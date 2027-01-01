@@ -108,6 +108,7 @@ Three independent switches, from narrowest to widest:
 
 1. **Pause one day / change the time:** edit the cron expression.
    `openclaw automations edit <job-id> --cron "0 9 * * 1-5"` → weekdays at 09:00 only.
+
 2. **Stop the loop entirely:** `openclaw automations remove <job-id>`. Nothing runs; no commit, no PR.
 3. **Revoke the permission:** write the revocation into `docs/APPROVAL_GRANTS.md` (date + one line). The script
    re-reads the registry on every `start` and refuses immediately — proven below, not assumed. This is the
@@ -139,9 +140,11 @@ the branch after checkout instead of forbidding the starting point.
 
 - **No round has run inside the runtime.** The automation command above is documented and ready; creating it
   needs the Gateway, and that happens on the machine that holds the repo.
+
 - **No PR has been opened.** There is no GitHub remote or credential in the environment where this pack is
   built; the push path was proven against a local bare repository instead. The first real PR is the runtime's
   first round.
+
 - **The "learn from the internet" half is still the collector's job.** `scripts/research-round.sh` writes
   `research/inbox/<date>.md`; the round reads it. If the collector has not run, the round says so and works from
   `knowledge/watchlist.json` instead of pretending to have read something.

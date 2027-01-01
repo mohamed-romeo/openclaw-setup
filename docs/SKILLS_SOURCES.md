@@ -119,12 +119,15 @@ can be re-checked instead of trusted.
 
 1. Read the catalog from the site's own JS bundle (`/assets/index-DpKtDkRC.js`) — the page is an SPA, so a
    plain fetch returns the shell. 156 entries with `owner/name`, category, stars and an Arabic description.
+
 2. The catalog has no "backend" or "frontend" category, so the filter was **content, not category**: for each
    plausible repo, list its git tree and keep the ones that ship actual `SKILL.md` files.
    `anthropics/skills` (20), `mattpocock/skills` (40), `obra/superpowers` (15), `affaan-m/ecc` (1089),
    `e2e-inc/e2e` (17), `janestreet/agent_skills` (1).
+
 3. Read the candidate `SKILL.md` files in full, then pick one per side against the owner's stack
    (Next/React, Arabic UI, clean interfaces) and against content quality rather than star count.
+
 4. Star counts and dates were re-checked against `api.github.com` instead of trusting the catalog:
    `anthropics/skills` 207,102 ★, `affaan-m/ecc` 321,342 ★ — the catalog's numbers match the API, so the
    catalog is not stale on that field.
@@ -167,11 +170,14 @@ project exists to avoid.
 
 - **No Arabic or RTL guidance in either skill.** Both rubrics check for it as an advisory and both came back
   `no`. A repo-local supplement is needed before either is used for Arabic interfaces.
+
 - **`backend-patterns` ships `agents/openai.yaml` with `allow_implicit_invocation: true`** — the skill can be
   invoked without being asked. Kept as-is and flagged; if implicit invocation turns out to be noisy, that
   file is the switch.
+
 - **`anthropics/skills` has no repository-level license** (`api.github.com` returns `license: null`); the
   skill folder's own `LICENSE.txt` is Apache-2.0, which is what the manifest records.
+
 - **Runners-up, for the record:** `affaan-m/ecc` → `frontend-patterns` (React/Next specifics, but a
   1,089-skill third-party collection), `mattpocock/skills` → `domain-modeling` (design-level, not backend),
   `obra/superpowers` → `test-driven-development` (process, not stack).

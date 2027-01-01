@@ -1,6 +1,5 @@
 # Migration note: v1.1 design → v1.2 design
 
-
 | v1.1 item | v1.2 status |
 |---|---|
 | `ADR/0001-runtime-choice.md` — build a minimal custom harness | **Superseded** by `docs/DECISION_RUNTIME.md` (adopt OpenClaw). Reversal justified with new evidence, not preference. |

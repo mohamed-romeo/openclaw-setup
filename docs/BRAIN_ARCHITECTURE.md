@@ -73,6 +73,7 @@ quarantine ──trial──> trial ──pass──> active
 3. Record the result row: task id, candidate, exit code, duration, the first failing line, timestamp.
 4. Promote **only** on a pass, and only with an explicit `--promote` flag. Promotion moves the folder into
    `skills/<name>/` and flips the manifest entry to `active` in the same step.
+
 5. On failure, increment the attempt counter. At `max_attempts_per_item` the candidate becomes `retired` with
    the reason recorded. The doctrine's "fail twice, stop and explain" is the floor; the budget is the mechanism.
 
@@ -81,6 +82,7 @@ quarantine ──trial──> trial ──pass──> active
 - The `verify` command is written **before** the trial and is not editable by the trial.
 - A trial that passes by weakening its own check is invalid: the check lives in `training/tasks/`, and the
   trial harness hashes it before running and re-checks the hash after.
+
 - Self-reported success is never recorded. Only an exit code plus output.
 
 ### 4.4 No unattended commit
@@ -95,9 +97,11 @@ The loop writes files under `skills/`, `training/` and `self-code/`. It does not
 
 1. **Write** the smallest script that does the job. Reuse an existing util if one exists (doctrine: prefer
    editing over new abstractions).
+
 2. **Test in the sandbox** with a command that proves the behaviour, not just that it runs.
 3. **Register** the entry in `self-code/manifest.json`: id, path, kind, reason, verified-by command and its
    result, rollback instruction, date.
+
 4. **Log** it in `self-code/CHANGELOG.md` with the same facts plus whether it was kept or reverted.
 5. **Bound it**: `max_self_code_entries_per_week` in `training/state.json`, and the protected-path guard
    (`scripts/check-protected-paths.sh`) keeps self-code away from `docs/`, `.github/`, `scripts/brain*`,
@@ -114,6 +118,7 @@ entry does not get registered.
 - The improvement measure is the **pass rate per task family over time**, computed from `state.json`. A
   capability counts as learned when the same family passes three consecutive trials without the check being
   edited. Until then it is a candidate.
+
 - Repetition alone is not training. If a task cannot fail, it is not a task.
 
 ## 7. Phases
@@ -122,17 +127,21 @@ entry does not get registered.
 
 - Folders, manifests, per-surface READMEs, `training/` with budgets and one task, `scripts/brain-check.sh`,
   `scripts/brain-trial.sh` with a `--self-test` using two fixture candidates (one good, one bad).
+
 - **Verification**: `bash scripts/brain-check.sh` exits 0; `bash scripts/brain-trial.sh --self-test` exits 0
   and prints `good: PASS`, `bad: FAIL`, `promote blocked`.
+
 - **Executed evidence (2026-12-12)**: `brain-check` → OK; `--self-test` → good PASS (exit 0), bad FAIL (exit 7),
   promotion of the bad candidate blocked, and no leak into `skills/`. In a scratch copy of the repo, the full
   lifecycle ran: trial → pass → promotion **blocked** because the candidate ships scripts and
   `--approve-scripts` was absent → rerun with `--approve-scripts` → folder copied into `skills/`, manifest entry
   flipped to `active` with the trial recorded → `brain-check` OK.
+
 - **A real bug this phase caught**: the first `promote` implementation flipped `status` to `active` without
   recording the trial, so `brain-check` then failed the same entry it had just promoted. The validator caught the
   inconsistency in the harness itself, which is the point of having it. Fixed: `promote` now records the trial and
   refuses a candidate that ships scripts unless `--approve-scripts` is given.
+
 - **Risk**: none material — it writes only under `training/`, `skills/` on an explicit promote, and a temp dir,
   and it touches no runtime.
 
@@ -149,9 +158,11 @@ built, so no verdict has been recorded for it yet.
   tells the `frontend-design` skill names: warm-cream background, terracotta accent near `#D97757`, tinted
   near-black, all-caps eyebrow, one border-radius on everything, an arrow on every button, gradient text, or
   the same card shadow repeated.
+
 - **The checker is proven before it judges anything real**: `tests/fixtures/ui/default-page.html` (the
   generated default, on purpose) → FAIL with 8 tells and 7 required failures; `tests/fixtures/ui/deliberate-page.html`
   → PASS with 0 tells. A checker that cannot tell those two apart is not allowed near a real page.
+
 - **Executed on the real artifact (2026-12-12)**: `agent-workspace/login.html` (13,352 bytes,
   md5 `f2958cf2d2150090e713a2f081d53bab`), archived at
   `training/artifacts/2026-12-12-login-page/login.html` and run as task `T-004`. **Verdict: PASS.** 12 design
@@ -159,14 +170,17 @@ built, so no verdict has been recorded for it yet.
   `prefers-reduced-motion`, 2 media queries, `<html lang="ar" dir="rtl">`, IBM Plex Sans Arabic, and 6
   saturated colours. **Tells: 0** after the v2 cream fix; the recorded row carries v1's single false positive
   (`#F7F8F6`, r-b = 1) and the results file documents both.
+
 - **What the verdict does not say**: it does not say the page looks good. It says the page carries the
   structural evidence of a deliberate direction and none of the named generated-default tells. Whether the
   hierarchy reads well, whether the brand panel earns its space, and whether the copy is right are human calls.
+
 - **Two limits of the checker, stated rather than hidden**: (1) the single-radius tell only fires on literal
   values, so a page that used `var(--radius)` on every element would slip past it — this page uses four
   distinct radii (50%, 16px, 10px, 8px) plus the token, so the blind spot did not apply here; (2) the page
   loads IBM Plex Sans Arabic from `fonts.googleapis.com`, an external request on load — not a rubric item, but
   a real consideration for a login screen.
+
 - **A bug this phase caught in our own tooling**: the first version of the spacing check counted only literal
   values, so a page that used `var(--step-2)` for every spacing scored 0 and would have failed for doing the
   right thing. Fixed: scales now count token references as values. That is the second real defect the
@@ -177,11 +191,14 @@ built, so no verdict has been recorded for it yet.
 - Built `self-code/training-summary.py`: reads `training/state.json`, prints trials/pass/fail/invalid, pass
   rate and consecutive-pass streak per task family, with `--json` and `--selftest`. Harness self-test rows are
   counted separately so they can never inflate a real family's number.
+
 - **Verification (executed)**: `--selftest` → 7/7 assertions ok (including "a fail resets the streak" and
   "self-test rows are excluded"); the real run printed `T-002-frontend-design 100% (n=2)` and
   `T-003-backend-patterns 100% (n=2)`.
+
 - Registered in `self-code/manifest.json` with the verified-by command, its result, and a one-line rollback;
   logged in `self-code/CHANGELOG.md`; `self_code_this_week` counter set to 1.
+
 - **Risk**: drift into a second codebase. Bounded by the weekly cap and the protected-path guard.
 
 ### Phase 4 — first plugin
@@ -189,6 +206,7 @@ built, so no verdict has been recorded for it yet.
 - `openclaw plugins init` a trivial tool plugin, `validate`, `lint`, `build --check`, `install --link --no-enable`.
 - **Verification**: `openclaw plugins list` shows it as installed and not enabled; enabling happens only after
   the owner approves the capability list.
+
 - **Risk**: a plugin runs in-process with the Gateway and shares its trust boundary. This is the highest-risk
   surface of the four, and it is last on purpose.
 

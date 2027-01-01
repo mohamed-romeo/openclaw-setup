@@ -15,4 +15,5 @@ layout section of https://docs.openclaw.ai/llms-full.txt.
 - This folder is committed to git so a dead Codespace costs nothing (`docs/KNOWLEDGE_IN_GIT.md`).
 - Nothing here may contain a secret, a token, a password, or a full API response that carries one.
   `scripts/secret-scan.sh` runs before any commit.
+
 - The agent may write here without asking. It may not delete a file here without an exact approval.
