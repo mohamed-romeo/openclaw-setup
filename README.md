@@ -4,7 +4,7 @@ This is not an agent codebase. **OpenClaw is the upstream project**; nothing in 
 
 The runtime is `ghcr.io/openclaw/openclaw`, pinned to `2026.12.8`. Everything else is his layer on top.
 
-## What is here
+## Stack
 
 | Path | What it is |
 | --- | --- |
@@ -42,12 +42,12 @@ bash scripts/docker-gateway-setup.sh
 
 Secrets come from the environment or from Codespaces secrets. The scripts check that a secret exists and never print its value; the compose file interpolates from the environment, so nothing lands in a file.
 
-## What is his and what is upstream
+## What is original and what is reconstructed
 
 - **Upstream (not his):** OpenClaw itself - the runtime, the gateway, the sandbox builder, the CLI, the skill format. See the upstream project for its licence and its documentation. `THIRD_PARTY_NOTICES.md` records the third-party material this setup relies on.
 - **His:** the hardened configuration, every script in `scripts/`, `AGENTS.md` and the working rules, the documentation in `docs/`, the trial harness under `training/` with its rubrics and fixtures, the two workflows, and the devcontainer.
 
-## Limits, stated plainly
+## Known limitations
 
 - This is a configuration and operations repository, not a product. Nothing here is a security certification: the scripts check posture and fail closed, but they do not prove the sandbox is airtight.
 - The image tag is pinned to `2026.12.8`. Upstream moves; treat the pinned version as what was tested, and read `docs/OPERATIONS_UPGRADE_ROLLBACK.md` before moving it.
